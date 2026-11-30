@@ -204,6 +204,32 @@
     });
   }
 
+  /* Enquiry forms (speaking, companies): post to the same Google Form as Ask Ishaq, tagged by kind */
+  $$('.enqbox').forEach(function(eb){
+    var A=S.ask||{},AF=A.fields||{},aact=safe(A.action),kind=eb.getAttribute('data-kind')||'Enquiry',ph=eb.getAttribute('data-ph')||'';
+    eb.innerHTML='<form class="capture" novalidate><div class="row2"><label>Your name<input name="n" autocomplete="name" required></label><label>Your email<input type="email" name="e" autocomplete="email" required></label></div>'+
+      '<label>Tell us about it<textarea name="m" rows="8" maxlength="2000" required></textarea></label>'+
+      '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<p class="err" role="alert" hidden></p><button class="btn blue" type="submit">Send enquiry <span class="arrow">&rarr;</span></button>'+
+      '<p class="fine">We reply within two working days.</p></form>'+
+      '<div class="done" hidden><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Thank you. It is in.</h3><p>We will reply to your email within two working days.</p></div>';
+    var f=$('form',eb),er=$('.err',eb),bt=$('button',f);f.m.placeholder=ph.replace(/&#10;/g,'\n');f.m.value=ph.replace(/&#10;/g,'\n')+'\n';
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();er.hidden=true;if(f.website.value)return;
+      var nm=f.n.value.trim(),em=f.e.value.trim(),msg=f.m.value.trim();
+      if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please add your name and a valid email.';er.hidden=false;return}
+      if(msg.length<20){er.textContent='Please add a few details so we can reply properly.';er.hidden=false;return}
+      var ok=function(){f.hidden=true;$('.done',eb).hidden=false};
+      if(aact){
+        var p=new URLSearchParams();p.append(AF.type,'A question');p.append(AF.message,'['+kind+'] '+msg);p.append(AF.name,nm);p.append(AF.email,em);if(AF.feature)p.append(AF.feature,'No, keep private');
+        bt.disabled=true;bt.classList.add('busy');
+        fetch(aact,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(ok).catch(function(){bt.disabled=false;bt.classList.remove('busy');er.textContent='Something went wrong. Please try again, or email us.';er.hidden=false});
+      }else if(S.contactEmail){
+        location.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent(kind)+'&body='+encodeURIComponent(msg+'\n\nName: '+nm+'\nEmail: '+em);ok();
+      }else{er.textContent='Sending opens very soon.';er.hidden=false}
+    });
+  });
+
   /* proof (renders only what is real) */
   var pf=$('#proof');
   if(pf){
@@ -293,7 +319,7 @@
       },true);
     });
   })();
-  $$('.js-enquiry').forEach(function(a){if(S.contactEmail&&a.getAttribute('data-subject')){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent(a.getAttribute('data-subject'))+'&body='+encodeURIComponent(a.getAttribute('data-body')||'');return}if(S.contactEmail){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent('Speaking enquiry')+'&body='+encodeURIComponent('Hello Ishaq,\n\nEvent and organisation:\nAudience and size:\nPreferred date and place (or online):\nAnything specific you want covered:\n\nThank you,\n')}else{a.style.display='none'}});
+  $$('.js-enquiry').forEach(function(a){if(/#enquire$/.test(a.getAttribute('href')||'')){return}if(S.contactEmail&&a.getAttribute('data-subject')){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent(a.getAttribute('data-subject'))+'&body='+encodeURIComponent(a.getAttribute('data-body')||'');return}if(S.contactEmail){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent('Speaking enquiry')+'&body='+encodeURIComponent('Hello Ishaq,\n\nEvent and organisation:\nAudience and size:\nPreferred date and place (or online):\nAnything specific you want covered:\n\nThank you,\n')}else{a.style.display='none'}});
   var yr=$('#yr');if(yr)yr.textContent=new Date().getFullYear();
 
   /* reveal */

@@ -1004,3 +1004,5 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .gform .conote{margin-top:14px}
 .gdone{text-align:center;padding:10px 0}.gdone .tick{width:64px;height:64px;border-radius:50%;background:var(--mist);color:var(--bright);display:grid;place-items:center;margin:0 auto 14px}
 .gdone h3{margin:0 0 8px}
+
+.capture[hidden],.done[hidden],.formbox [hidden]{display:none!important}
