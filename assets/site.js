@@ -5,6 +5,18 @@
   var safe=function(u){return /^https:\/\//i.test(u||'')?u:''};
   var S=window.SITE||{};
 
+  /* analytics: privacy-friendly GoatCounter (no cookies). Active once SITE.analytics.goatcounter is set. */
+  var GCODE=((S.analytics||{}).goatcounter||'').replace(/[^a-z0-9-]/gi,'');
+  window.gzTrack=function(name){try{if(GCODE&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'event/'+name,title:name,event:true})}catch(e){}};
+  if(GCODE&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
+    var gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.setAttribute('data-goatcounter','https://'+GCODE+'.goatcounter.com/count');document.head.appendChild(gs);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',m=h.match(/([^\/?#=]+\.(pdf|zip|xlsx|docx))(\?|#|$)/i)||h.match(/[?&]file=([^&]+\.(pdf|zip|xlsx|docx))/i);
+    if(m)gzTrack((/\/dl\?/.test(h)?'Paid download: ':'Free download: ')+decodeURIComponent(m[1]));
+  },true);
+
   /* nav */
   var nav=$('#nav'),bg=$('#burger');
   if(nav){
@@ -114,7 +126,7 @@
             new window.PaystackPop().newTransaction({
               key:CO.paystackKey,email:email,amount:price*100,currency:'KES',reference:ref,
               metadata:{product:cur.id,site:'genzexecutive.com',custom_fields:[{display_name:'Product',variable_name:'product',value:cur.t}]},
-              onSuccess:function(t){location.href='thanks.html?ref='+encodeURIComponent((t&&t.reference)||ref)},
+              onSuccess:function(t){gzTrack('Purchase: '+cur.id);location.href='thanks.html?ref='+encodeURIComponent((t&&t.reference)||ref)},
               onCancel:function(){done()},
               onError:function(){done();err('The payment window could not open. Please try again.')}
             });
@@ -127,7 +139,7 @@
       var b=e.target.closest&&e.target.closest('[data-buy]');if(!b)return;
       e.preventDefault();var p=byId[b.getAttribute('data-buy')];if(!p)return;
       var m=mk();cur=p;last=b;$('#co-t',m).textContent=p.t;$('.coprice',m).textContent=fmt(isOpen?p.f:p.r)+' · one-off · digital files';err('');
-      m.hidden=false;document.body.classList.add('colock');setTimeout(function(){$('#co-e',m).focus()},40);
+      gzTrack('Checkout opened: '+p.id);m.hidden=false;document.body.classList.add('colock');setTimeout(function(){$('#co-e',m).focus()},40);
     });
   }
 
@@ -163,7 +175,7 @@
       if(ml){var q=new URLSearchParams();q.append('fields[email]',em);q.append('fields[name]',nm);q.append('ml-submit','1');q.append('anticsrf','true');fetch(ml,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:q.toString()}).catch(function(){})}
       bt.disabled=true;bt.classList.add('busy');
       fetch(act,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(function(){
-        f.hidden=true;$('.done',fb).hidden=false;
+        gzTrack('Signed up: '+(fb.getAttribute('data-cta')||'launch list'));f.hidden=true;$('.done',fb).hidden=false;
       }).catch(function(){bt.disabled=false;bt.classList.remove('busy');er.textContent='Something went wrong. Please try again.';er.hidden=false});
     });
   });
@@ -190,7 +202,7 @@
       var msg=af.m.value.trim(),em=af.e.value.trim(),ty=($('input[name=t]:checked',af)||{}).value||types[0];
       if(msg.length<10){aer.textContent='Please write a little more so I can help.';aer.hidden=false;return}
       if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){aer.textContent='That email does not look right. Leave it empty if you prefer.';aer.hidden=false;return}
-      var ok=function(){af.hidden=true;$('.done',ab).hidden=false};
+      var ok=function(){gzTrack('Ask Ishaq submitted: '+ty);af.hidden=true;$('.done',ab).hidden=false};
       if(aact){
         var p=new URLSearchParams();p.append(AF.type,ty);p.append(AF.message,msg);
         if(AF.name&&af.n.value.trim())p.append(AF.name,af.n.value.trim());
@@ -219,7 +231,7 @@
       var nm=f.n.value.trim(),em=f.e.value.trim(),msg=f.m.value.trim();
       if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please add your name and a valid email.';er.hidden=false;return}
       if(msg.length<20){er.textContent='Please add a few details so we can reply properly.';er.hidden=false;return}
-      var ok=function(){f.hidden=true;$('.done',eb).hidden=false};
+      var ok=function(){gzTrack('Enquiry submitted: '+kind);f.hidden=true;$('.done',eb).hidden=false};
       if(aact){
         var p=new URLSearchParams();p.append(AF.type,'A question');p.append(AF.message,'['+kind+'] '+msg);p.append(AF.name,nm);p.append(AF.email,em);if(AF.feature)p.append(AF.feature,'No, keep private');
         bt.disabled=true;bt.classList.add('busy');
@@ -293,7 +305,7 @@
           try{
             var o={key:CO.paystackKey,email:email,amount:amt*100,currency:'KES',reference:ref,
               metadata:{type:'gift',kind:monthly?'monthly':'once',donor:nm||'Anonymous',site:'genzexecutive.com',custom_fields:[{display_name:'Type',variable_name:'type',value:monthly?'Monthly gift':'One-off gift'},{display_name:'Name',variable_name:'donor',value:nm||'Anonymous'}]},
-              onSuccess:function(){done();$('.gform',gm).hidden=true;var d=$('.gdone',gm);d.hidden=false;$('.gthanks',d).textContent=monthly?'Your monthly gift of '+kes(amt)+' is set up. A receipt is on its way to '+email+'. You can stop it any time from the link in your Paystack receipt.':'Your gift of '+kes(amt)+' has gone through. A receipt is on its way to '+email+'. It will help more young people get the tools to grow.'},
+              onSuccess:function(){gzTrack('Gift: '+(monthly?'monthly':'once'));done();$('.gform',gm).hidden=true;var d=$('.gdone',gm);d.hidden=false;$('.gthanks',d).textContent=monthly?'Your monthly gift of '+kes(amt)+' is set up. A receipt is on its way to '+email+'. You can stop it any time from the link in your Paystack receipt.':'Your gift of '+kes(amt)+' has gone through. A receipt is on its way to '+email+'. It will help more young people get the tools to grow.'},
               onCancel:function(){done()},
               onError:function(){done();ge('The payment window could not open. Please try again.')}};
             if(monthly)o.plan=plans[amt];
@@ -315,7 +327,7 @@
         $('.gchips',m).innerHTML=list.map(function(n){return '<button type="button" class="gchip" data-a="'+n+'" aria-pressed="false">'+kes(n)+'</button>'}).join('');
         $('.gcustom',m).hidden=monthly;$('#gf-c',m).value='';amt=0;
         if(list.length)pick(list[0]);
-        ge('');m.hidden=false;document.body.classList.add('colock');setTimeout(function(){$('.gchip',m)&&$('.gchip',m).focus()},40);
+        gzTrack('Gift opened: '+kind);ge('');m.hidden=false;document.body.classList.add('colock');setTimeout(function(){$('.gchip',m)&&$('.gchip',m).focus()},40);
       },true);
     });
   })();

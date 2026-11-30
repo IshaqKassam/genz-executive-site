@@ -31,6 +31,8 @@ var SITE = {
   giftPlans: {},
   pledgeUrl: "",
   contactEmail: "",
+  /* Visitor and event counts: create a free GoatCounter site, then put its code here (the part before .goatcounter.com) */
+  analytics: { goatcounter: "" },
   linkedin: "",
   deliveryPromise: "Your files are ready to download the moment your payment is confirmed."
 };

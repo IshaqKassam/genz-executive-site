@@ -16,7 +16,7 @@
   function ask(){
     var q=Q[i],p=Math.round(i/Q.length*100);
     root.innerHTML='<div class="scbar"><i style="width:'+p+'%"></i></div><p class="scn">Question '+(i+1)+' of '+Q.length+' · '+esc(q.k)+'</p><h2 class="scq">'+esc(q.t)+'</h2><div class="scopts">'+labels.map(function(l,n){return '<button type="button" data-v="'+(n+1)+'"><b>'+(n+1)+'</b><span>'+l+'</span></button>'}).join('')+'</div>'+(i?'<button class="scback" type="button">Back</button>':'');
-    root.querySelectorAll('.scopts button').forEach(function(b){b.addEventListener('click',function(){A[i]=+b.getAttribute('data-v');i++;i<Q.length?ask():done()})});
+    root.querySelectorAll('.scopts button').forEach(function(b){b.addEventListener('click',function(){if(i===0&&window.gzTrack)gzTrack('Scorecard started');A[i]=+b.getAttribute('data-v');i++;i<Q.length?ask():done()})});
     var bk=$('.scback',root);if(bk)bk.addEventListener('click',function(){i--;ask()});
   }
   function band(s){
@@ -27,6 +27,7 @@
   }
   function rec(k){var m={'Resilience':'Start with the Executive Weekly Planner: a steady weekly rhythm makes setbacks easier to absorb.','Learning speed':'Start with The GenZ Executive Journal, with its weekly Friday reviews that turn experience into learning.','Network':'Start with the One-Pager Pack: clear templates for updates and meetings, so every conversation with someone new counts.'};return m[k]||'Start with the 90-Day Trust Build workbook: week-by-week moves and scripts for '+k.toLowerCase()+'. The Starter Bundle includes it and four more tools for '+(window.GZ_OFFER&&window.GZ_OFFER.open?'KES 3,200 at the founding price':'KES 3,900')+'.'}
   function done(){
+    if(window.gzTrack)gzTrack('Scorecard completed');
     var s=A.reduce(function(a,b){return a+b},0),b=band(s);
     var rank=Q.map(function(q,n){return{k:q.k,v:A[n],tip:q.tip}}).sort(function(x,y){return x.v-y.v});
     var weak=rank[0],strong=rank[rank.length-1];
