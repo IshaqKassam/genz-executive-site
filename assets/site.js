@@ -258,7 +258,7 @@
   var li=safe(S.linkedin);
   $$('.js-linkedin').forEach(function(a){if(li){a.href=li;a.target='_blank';a.rel='noopener noreferrer'}else{a.style.display='none'}});
   $$('.js-email').forEach(function(a){if(S.contactEmail){a.href='mailto:'+S.contactEmail;a.textContent=S.contactEmail}else{a.style.display='none'}});
-  $$('.js-gift').forEach(function(a){var m=a.getAttribute('data-kind')==='monthly',u=m?S.pledgeUrl:S.giftUrl;if(u){a.href=u;a.target='_blank';a.rel='noopener'}else if(S.contactEmail){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent(m?'Monthly gift pledge':'A gift for The GenZ Executive')+'&body='+encodeURIComponent('Hello Ishaq,\n\nI would like to '+(m?'pledge a monthly gift':'give a gift')+'. Please send me the details.\n\nName (or anonymous):\nAmount I have in mind:\n')}else{a.style.display='none'}});
+  $$('.js-gift').forEach(function(a){var m=a.getAttribute('data-kind')==='monthly',u=m?S.pledgeUrl:S.giftUrl;if(u){a.href=u;a.target='_blank';a.rel='noopener'}else if(!S.contactEmail){a.href='ask.html#ask'}else if(S.contactEmail){a.href='mailto:'+S.contactEmail+'?subject='+encodeURIComponent(m?'Monthly gift pledge':'A gift for The GenZ Executive')+'&body='+encodeURIComponent('Hello Ishaq,\n\nI would like to '+(m?'pledge a monthly gift':'give a gift')+'. Please send me the details.\n\nName (or anonymous):\nAmount I have in mind:\n')}else{a.style.display='none'}});
   /* gift self-checkout: Paystack popup, one-off or monthly (plan codes) */
   (function(){
     var CO=S.checkout||{},on=!!(CO.paystackKey&&safe(CO.worker));if(!on)return;

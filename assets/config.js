@@ -30,7 +30,7 @@ var SITE = {
   giftUrl: "",
   giftPlans: {},
   pledgeUrl: "",
-  contactEmail: "ishaq.kassam@gmail.com",
+  contactEmail: "",
   linkedin: "",
   deliveryPromise: "Your files are ready to download the moment your payment is confirmed."
 };
