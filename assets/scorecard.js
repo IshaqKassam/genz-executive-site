@@ -21,7 +21,7 @@
   }
   function band(s){
     if(s>=37)return['Executive-ready','You already act like an executive in most areas. Your next step is to lift others and stretch into bigger scope.'];
-    if(s>=29)return['Building momentum','You have strong habits. A few deliberate moves will build your standing steadily.'];
+    if(s>=29)return['Building momentum','You have strong habits. A few deliberate habits will build your standing steadily.'];
     if(s>=21)return['Laying foundations','The basics are forming. Focus on one or two skills for the next 30 days and the gains will show.'];
     return['Getting started','This is a normal place to begin. Pick one skill, run a small experiment this week, and re-score in 30 days.'];
   }
