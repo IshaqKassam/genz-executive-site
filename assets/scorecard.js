@@ -21,11 +21,11 @@
   }
   function band(s){
     if(s>=37)return['Executive-ready','You already act like an executive in most areas. Your next step is to lift others and stretch into bigger scope.'];
-    if(s>=29)return['Building momentum','You have strong habits. A few deliberate moves will make you stand out quickly.'];
+    if(s>=29)return['Building momentum','You have strong habits. A few deliberate moves will build your standing steadily.'];
     if(s>=21)return['Laying foundations','The basics are forming. Focus on one or two skills for the next 30 days and the gains will show.'];
     return['Getting started','This is a normal place to begin. Pick one skill, run a small experiment this week, and re-score in 30 days.'];
   }
-  function rec(k){var m={'Resilience':'Start with the Executive Weekly Planner: a steady weekly rhythm makes setbacks easier to absorb.','Learning speed':'Start with The GenZ Executive Journal, with its weekly Friday reviews that turn experience into learning.','Network':'Start with the One-Pager Pack: clear templates for updates and meetings, so every conversation with someone new counts.'};return m[k]||'Start with the 90-Day Trust Build workbook: week-by-week moves and scripts for '+k.toLowerCase()+'. The Starter Bundle includes it and four more tools for '+(window.GZ_OFFER&&window.GZ_OFFER.open?'KES 3,200 at the founding price':'KES 3,900')+'.'}
+  function rec(k){var m={'Resilience':'Start with the Executive Weekly Planner: a steady weekly rhythm makes setbacks easier to absorb.','Learning speed':'Start with The GenZ Executive Journal, with its weekly Friday reviews that turn experience into learning.','Network':'Start with the One-Pager Pack: clear templates for updates and meetings, so every conversation with someone new counts.'};return m[k]||'Start with the 90-Day Trust Build workbook: week-by-week habits and scripts for '+k.toLowerCase()+'. The Starter Bundle includes it and four more tools for '+(window.GZ_OFFER&&window.GZ_OFFER.open?'KES 3,200 at the founding price':'KES 3,900')+'.'}
   function done(){
     if(window.gzTrack)gzTrack('Scorecard completed');
     var s=A.reduce(function(a,b){return a+b},0),b=band(s);

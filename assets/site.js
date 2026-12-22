@@ -53,7 +53,7 @@
   C.toolkit=C.bundle;
   Object.keys(C).forEach(function(k){C[k]=C[k].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')});
   var PRODS=[
-    {id:'bundle',hot:1,f:3200,r:3900,v:4890,who:'For: your first job and the climb that follows, in one purchase.',k:'Bundle',t:'The Starter Bundle',d:'Everything you need to run your first 90 days and plan the climb ahead: five tools, one price.',
+    {id:'bundle',hot:1,f:3200,r:3900,v:4890,who:'For: your first job and the years that follow, in one purchase.',k:'Bundle',t:'The Starter Bundle',d:'Everything you need to run your first 90 days and plan the years ahead: five tools, one price.',
       inside:['90-Day Trust Build workbook, 26 pages (KES 1,500)','The Career Compass workbook, 17 pages (KES 1,200)','One-Pager Pack: templates for memos, updates and meetings, 17 pages (KES 900)','Executive Weekly Planner, 22 pages (KES 990)','Built, Not Born wallpaper pack, phone and desktop (KES 300)','Bought separately at regular prices: KES 4,890']},
     {id:'toolkit',hot:1,f:6500,r:9500,who:'For: building a complete professional toolkit once.',k:'Bundle',t:'The Complete Executive Toolkit',d:'Every workbook, template pack and Excel workbook in one purchase: planning, meetings, strategy, scorecards, and your career map.',
       inside:['90-Day Trust Build workbook (KES 1,500)','The Career Compass workbook (KES 1,200)','The GenZ Executive Journal (KES 1,500)','Executive Weekly Planner (KES 990)','Meeting and Minutes Pack (KES 1,200)','Strategy and Planning Pack (KES 1,900)','Scorecard Toolkit (KES 1,200)','One-Pager Pack (KES 900)','Wallpaper pack (KES 300)','Bought separately at regular prices: KES 10,690']},

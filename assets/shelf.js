@@ -49,7 +49,7 @@ var B=[
 [3, "How to Speak How to Listen", "Mortimer J. Adler", "Persuasion, and the listening skill schools rarely teach.", ""],
 [3, "The Tipping Point", "Malcolm Gladwell", "How ideas spread, and who spreads them.", ""],
 [3, "The Book You Wish Your Parents Had Read", "Philippa Perry", "Conflict, repair and healthier relationships.", ""],
-[4, "The Effective Executive", "Peter F. Drucker", "The original playbook: effectiveness can be learned.", "s"],
+[4, "The Effective Executive", "Peter F. Drucker", "The foundational text: effectiveness can be learned.", "s"],
 [4, "Extreme Ownership", "Jocko Willink and Leif Babin", "Owning outcomes as a leader.", ""],
 [4, "Leaders Eat Last", "Simon Sinek", "Trust, safety and serving your team.", ""],
 [4, "What Got You Here Won’t Get You There", "Marshall Goldsmith", "The habits that quietly block promotion.", ""],
